@@ -1,0 +1,44 @@
+[
+  {
+    "id": "comment-1",
+    "itemId": "item-1",
+    "authorId": "user-2",
+    "author": {
+      "id": "user-2",
+      "name": "Jordan Smith",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jordan"
+    },
+    "text": "Great explanation of RSC! The streaming section really clicked for me.",
+    "likes": 24,
+    "createdAt": "2026-07-22T11:30:00Z",
+    "updatedAt": "2026-07-22T11:30:00Z"
+  },
+  {
+    "id": "comment-2",
+    "itemId": "item-1",
+    "authorId": "user-3",
+    "author": {
+      "id": "user-3",
+      "name": "Sam Lee",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sam"
+    },
+    "text": "How does this compare to suspense boundaries for data loading?",
+    "likes": 12,
+    "createdAt": "2026-07-22T12:15:00Z",
+    "updatedAt": "2026-07-22T12:15:00Z"
+  },
+  {
+    "id": "comment-3",
+    "itemId": "item-3",
+    "authorId": "user-1",
+    "author": {
+      "id": "user-1",
+      "name": "Alex Chen",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex"
+    },
+    "text": "The Web Vitals section is crucial. Too many devs ignore this until production.",
+    "likes": 42,
+    "createdAt": "2026-07-20T10:00:00Z",
+    "updatedAt": "2026-07-20T10:00:00Z"
+  }
+]

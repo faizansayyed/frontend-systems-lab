@@ -1,0 +1,46 @@
+[
+  {
+    "id": "user-1",
+    "name": "Alex Chen",
+    "email": "alex@example.com",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+    "bio": "React enthusiast. Loves server components and performance optimization.",
+    "role": "Senior Frontend Engineer",
+    "followers": 3421,
+    "following": 567,
+    "joinedAt": "2023-01-15T00:00:00Z"
+  },
+  {
+    "id": "user-2",
+    "name": "Jordan Smith",
+    "email": "jordan@example.com",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jordan",
+    "bio": "Full-stack developer. Passionate about state management.",
+    "role": "Full Stack Engineer",
+    "followers": 2108,
+    "following": 342,
+    "joinedAt": "2023-03-22T00:00:00Z"
+  },
+  {
+    "id": "user-3",
+    "name": "Sam Lee",
+    "email": "sam@example.com",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sam",
+    "bio": "Performance engineer. Web Vitals expert.",
+    "role": "Performance Engineer",
+    "followers": 5234,
+    "following": 421,
+    "joinedAt": "2022-11-08T00:00:00Z"
+  },
+  {
+    "id": "user-4",
+    "name": "Morgan Taylor",
+    "email": "morgan@example.com",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Morgan",
+    "bio": "Accessibility advocate. WCAG certified.",
+    "role": "Accessibility Specialist",
+    "followers": 1876,
+    "following": 298,
+    "joinedAt": "2024-02-01T00:00:00Z"
+  }
+]

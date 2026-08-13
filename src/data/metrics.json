@@ -1,0 +1,30 @@
+{
+  "totalItems": 1247,
+  "totalUsers": 543,
+  "totalComments": 8924,
+  "activeUsers": 312,
+  "avgEngagement": 0.68,
+  "performanceScore": 94,
+  "webVitals": {
+    "lcp": 1.8,
+    "fid": 45,
+    "cls": 0.08,
+    "ttfb": 450,
+    "fcp": 1.2
+  },
+  "topCategories": [
+    { "name": "React", "count": 234 },
+    { "name": "Performance", "count": 198 },
+    { "name": "State Management", "count": 156 },
+    { "name": "Accessibility", "count": 134 },
+    { "name": "DevOps", "count": 98 }
+  ],
+  "topTags": [
+    { "tag": "React 19", "count": 89 },
+    { "tag": "Server Components", "count": 67 },
+    { "tag": "Advanced", "count": 156 },
+    { "tag": "Intermediate", "count": 198 },
+    { "tag": "Beginner", "count": 87 }
+  ],
+  "lastUpdated": "2026-07-24T12:00:00Z"
+}
