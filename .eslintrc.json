@@ -1,0 +1,33 @@
+{
+    "extends": [
+        "next/core-web-vitals",
+        "next/typescript"
+    ],
+    "rules": {
+        // Enforce no unused variables — catches dead code
+        "@typescript-eslint/no-unused-vars": [
+            "error",
+            {
+                "argsIgnorePattern": "^_",
+                "varsIgnorePattern": "^_"
+            }
+        ],
+        // Disallow explicit 'any' — forces you to write real types
+        "@typescript-eslint/no-explicit-any": "warn",
+        // React hooks rules — prevents the most common hooks bugs
+        "react-hooks/rules-of-hooks": "error",
+        "react-hooks/exhaustive-deps": "warn",
+        // Prefer const when variable is never reassigned
+        "prefer-const": "error",
+        // Disallow console.log in production code (use a logger)
+        "no-console": [
+            "warn",
+            {
+                "allow": [
+                    "warn",
+                    "error"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,85 @@
+/* Import design tokens — must be first */
+@import '../styles/tokens.css';
+
+/* ─── CSS Reset ─────────────────────────────────────────────── */
+/* Box sizing: include padding/border in element's total width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Base HTML Styles ───────────────────────────────────────── */
+html {
+  font-size: 16px;
+  /* Smooth font rendering on macOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent font size from changing on mobile orientation change */
+  text-size-adjust: 100%;
+  /* Smooth scroll for anchor links */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  min-height: 100vh;
+}
+
+/* ─── Typography Defaults ────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+}
+
+p {
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ─── Focus Styles ───────────────────────────────────────────── */
+/* Accessibility: visible focus rings for keyboard navigation */
+/* These will be styled more specifically per-component in PR-18 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Media Defaults ─────────────────────────────────────────── */
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────── */
+/* Visually hidden but accessible to screen readers */
+/* We'll use this throughout for accessibility (PR-18) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
