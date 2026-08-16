@@ -3,10 +3,13 @@ import users from '@/data/users.json'
 import { simulateLatency } from '@/lib/simulate-latency'
 import type { User, ApiSuccessResponse } from '@/lib/api-types'
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   await simulateLatency()
 
-  const { id } = params
+  const { id } = await params
 
   const user = users.find(u => u.id === id)
 

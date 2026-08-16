@@ -17,7 +17,7 @@ const APP_SECTIONS = [
     description: 'Infinite-scroll card feed with filters, search, and virtual list rendering.',
     route: '/feed',
     topics: ['Server Components', 'TanStack Query', 'Virtual Scrolling', 'Suspense'],
-    status: 'upcoming' as const,
+    status: 'active' as const,
   },
   {
     id: 'detail',

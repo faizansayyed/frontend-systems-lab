@@ -3,11 +3,14 @@ import feedItems from '@/data/feed-items.json'
 import { simulateLatency } from '@/lib/simulate-latency'
 import type { UpdateItemRequest, FeedItem, ApiSuccessResponse } from '@/lib/api-types'
 
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   await simulateLatency()
 
   try {
-    const { id } = params
+    const { id } = await params
 
     const body: UpdateItemRequest = await request.json()
 

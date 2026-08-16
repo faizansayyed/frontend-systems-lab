@@ -90,14 +90,19 @@ class ApiClient {
     return data as T
   }
 
-  async get<T>(endpoint: string, query?: Record<string, string | number | boolean>): Promise<T> {
+  async get<T>(endpoint: string, query?: Record<string, string | number | boolean | undefined>): Promise<T> {
     let url = `${this.baseUrl}${endpoint}`
 
     if (query) {
       const searchParams = new URLSearchParams()
 
       Object.entries(query).forEach(([key, value]) => {
-        searchParams.append(key, String(value))
+        // Optional filters must be omitted. Sending `category=undefined`, for
+        // example, makes the API interpret it as a real category and return
+        // an empty list.
+        if (value !== undefined) {
+          searchParams.append(key, String(value))
+        }
       })
 
       url += `?${searchParams.toString()}`

@@ -3,10 +3,13 @@ import feedItems from '@/data/feed-items.json'
 import { simulateLatency } from '@/lib/simulate-latency'
 import type { FeedItem, ApiSuccessResponse } from '@/lib/api-types'
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   await simulateLatency()
 
-  const { id } = params
+  const { id } = await params
 
   const item = feedItems.find(i => i.id === id)
 
