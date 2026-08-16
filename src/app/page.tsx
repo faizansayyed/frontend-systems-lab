@@ -48,8 +48,10 @@ const APP_SECTIONS = [
 
 // SectionCard is defined in the same file for now
 // It moves to its own component file in PR-03 when it grows
-function SectionCard({ title, description, topics, status }: (typeof APP_SECTIONS)[number]) {
-  return (
+function SectionCard({ title, description, topics, status, route }: (typeof APP_SECTIONS)[number]) {
+  const isActive = status === 'active'
+
+  const card = (
     <article
       style={{
         border: '1px solid var(--color-border)',
@@ -60,7 +62,9 @@ function SectionCard({ title, description, topics, status }: (typeof APP_SECTION
         display: 'flex',
         flexDirection: 'column',
         gap: 'var(--space-3)',
-        opacity: status === 'upcoming' ? 0.7 : 1,
+        opacity: !isActive ? 0.7 : 1,
+        cursor: isActive ? 'pointer' : 'default',
+        transition: 'all var(--duration-fast) var(--ease-default)',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -105,6 +109,17 @@ function SectionCard({ title, description, topics, status }: (typeof APP_SECTION
       </div>
     </article>
   )
+
+  // If active, wrap in a link
+  if (isActive) {
+    return (
+      <a href={route} style={{ textDecoration: 'none', color: 'inherit' }}>
+        {card}
+      </a>
+    )
+  }
+
+  return card
 }
 
 // Page component — Server Component (no 'use client')
