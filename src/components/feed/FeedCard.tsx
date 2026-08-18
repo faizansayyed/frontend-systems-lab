@@ -1,5 +1,6 @@
 'use client'
 
+import { useCallback } from 'react'
 import type { FeedItem } from '@/lib/api-types'
 
 interface FeedCardProps {
@@ -7,6 +8,7 @@ interface FeedCardProps {
 }
 
 export function FeedCard({ item }: FeedCardProps) {
+  // Helper function
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
     const now = new Date()
@@ -20,6 +22,16 @@ export function FeedCard({ item }: FeedCardProps) {
     return date.toLocaleDateString()
   }
 
+  // useCallback — memoize hover handlers so they don't change on every render
+  // If FeedCard is wrapped with React.memo, unchanged callbacks prevent re-renders
+  const handleMouseEnter = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.style.boxShadow = 'var(--shadow-lg)'
+  }, [])
+
+  const handleMouseLeave = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.style.boxShadow = 'var(--shadow-sm)'
+  }, [])
+
   return (
     <article
       style={{
@@ -31,13 +43,10 @@ export function FeedCard({ item }: FeedCardProps) {
         transition: 'box-shadow var(--duration-fast) var(--ease-default)',
         cursor: 'pointer',
       }}
-      onMouseEnter={e => {
-        e.currentTarget.style.boxShadow = 'var(--shadow-lg)'
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.boxShadow = 'var(--shadow-sm)'
-      }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
+      {/* Image section */}
       <div
         style={{
           width: '100%',
@@ -57,7 +66,9 @@ export function FeedCard({ item }: FeedCardProps) {
         />
       </div>
 
+      {/* Content section — rest stays the same as PR-03 */}
       <div style={{ padding: 'var(--space-4)' }}>
+        {/* Category badge */}
         <div style={{ marginBottom: 'var(--space-2)' }}>
           <span
             style={{
@@ -74,6 +85,7 @@ export function FeedCard({ item }: FeedCardProps) {
           </span>
         </div>
 
+        {/* Title */}
         <h2
           style={{
             fontSize: 'var(--font-size-lg)',
@@ -86,6 +98,7 @@ export function FeedCard({ item }: FeedCardProps) {
           {item.title}
         </h2>
 
+        {/* Description */}
         <p
           style={{
             fontSize: 'var(--font-size-sm)',
@@ -97,6 +110,7 @@ export function FeedCard({ item }: FeedCardProps) {
           {item.description}
         </p>
 
+        {/* Tags */}
         <div
           style={{
             marginBottom: 'var(--space-3)',
@@ -122,46 +136,18 @@ export function FeedCard({ item }: FeedCardProps) {
           ))}
         </div>
 
+        {/* Footer */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            paddingTop: 'var(--space-3)',
-            borderTop: '1px solid var(--color-border)',
             fontSize: 'var(--font-size-xs)',
-            color: 'var(--color-text-secondary)',
+            color: 'var(--color-text-muted)',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 'var(--space-2)',
-            }}
-          >
-            <img
-              src={item.author.avatar}
-              alt={item.author.name}
-              style={{
-                width: '24px',
-                height: '24px',
-                borderRadius: 'var(--radius-full)',
-              }}
-            />
-
-            <div>
-              <p style={{ fontWeight: 'var(--font-weight-semibold)' }}>{item.author.name}</p>
-
-              <p>{formatDate(item.createdAt)}</p>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-            <span title="Views">👁 {item.views}</span>
-            <span title="Likes">❤️ {item.likes}</span>
-            <span title="Comments">💬 {item.comments}</span>
-          </div>
+          <span>{formatDate(item.createdAt)}</span>
+          <span>{item.views} views</span>
         </div>
       </div>
     </article>

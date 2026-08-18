@@ -135,3 +135,26 @@ export interface CreateCommentRequest {
   itemId: string
   text: string
 }
+
+export interface SearchRequest {
+  query: string
+  page?: number
+  pageSize?: number
+}
+
+export interface FilterOptions {
+  category?: string | null
+  tags?: string[]
+  search?: string
+  sortBy?: 'createdAt' | 'views' | 'likes'
+}
+
+export type ReducerAction =
+  | { type: 'FETCH_START' }
+  | { type: 'FETCH_SUCCESS'; payload: { items: FeedItem[]; total: number } }
+  | { type: 'FETCH_ERROR'; payload: string }
+  | { type: 'SET_CATEGORY'; payload: string | null }
+  | { type: 'SET_TAGS'; payload: string[] }
+  | { type: 'SET_SEARCH'; payload: string }
+  | { type: 'SET_SORT'; payload: 'createdAt' | 'views' | 'likes' }
+  | { type: 'CLEAR_FILTERS' }

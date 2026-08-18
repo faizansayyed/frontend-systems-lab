@@ -90,7 +90,10 @@ class ApiClient {
     return data as T
   }
 
-  async get<T>(endpoint: string, query?: Record<string, string | number | boolean | undefined>): Promise<T> {
+  async get<T>(
+    endpoint: string,
+    query?: Record<string, string | number | boolean | undefined | unknown>
+  ): Promise<T> {
     let url = `${this.baseUrl}${endpoint}`
 
     if (query) {

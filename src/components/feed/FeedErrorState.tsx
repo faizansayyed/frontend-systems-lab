@@ -1,11 +1,13 @@
 'use client'
 
 interface FeedErrorStateProps {
-  error: string
+  error: Error | string
   onRetry: () => void
 }
 
 export function FeedErrorState({ error, onRetry }: FeedErrorStateProps) {
+  const errorMessage = error instanceof Error ? error.message : error
+
   return (
     <div
       style={{
@@ -33,7 +35,7 @@ export function FeedErrorState({ error, onRetry }: FeedErrorStateProps) {
           color: 'var(--color-text-secondary)',
         }}
       >
-        {error}
+        {errorMessage}
       </p>
 
       <button

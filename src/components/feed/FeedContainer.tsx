@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { apiClient } from '@/lib/api-client'
 import type { FeedItem, FeedListResponse } from '@/lib/api-types'
 import { FeedFilters } from './FeedFilters'
@@ -8,64 +8,37 @@ import { FeedSortControl } from './FeedSortControl'
 import { FeedCardList } from './FeedCardList'
 import { FeedLoadingState } from './FeedLoadingState'
 import { FeedErrorState } from './FeedErrorState'
+import { useFeed } from '@/lib/hooks/useFeed'
+import { FeedSearchBox } from './FeedSearchBox'
 
 export function FeedContainer() {
-  const [items, setItems] = useState<FeedItem[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [category, setCategory] = useState<string | null>(null)
-  const [tag, setTag] = useState<string | null>(null)
-  const [sort, setSort] = useState<'createdAt' | 'views' | 'likes'>('createdAt')
-  const [total, setTotal] = useState(0)
+  // Call the custom hook — get everything we need
+  const {
+    items,
+    filteredItems,
+    loading,
+    error,
+    total,
+    searchQuery,
+    setSearchQuery,
+    clearSearch,
+    selectedCategory,
+    setCategory,
+    selectedTags,
+    setTags,
+    sortBy,
+    setSortBy,
+    clearFilters,
+    retry,
+  } = useFeed()
 
-  useEffect(() => {
-    setLoading(true)
-    setError(null)
-
-    const fetchFeed = async () => {
-      try {
-        const data = await apiClient.get<FeedListResponse>('/api/feed', {
-          category: category || undefined,
-          tag: tag || undefined,
-          sort,
-          page: 1,
-          pageSize: 10,
-        })
-
-        setItems(data.items)
-        setTotal(data.total)
-        setError(null)
-      } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Failed to load feed'
-        setError(errorMessage)
-        setItems([])
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchFeed()
-  }, [category, tag, sort])
-
-  const handleCategoryChange = (newCategory: string | null) => {
-    setCategory(newCategory)
-  }
-
-  const handleTagChange = (newTag: string | null) => {
-    setTag(newTag)
-  }
-
-  const handleSortChange = (newSort: 'createdAt' | 'views' | 'likes') => {
-    setSort(newSort)
-  }
-
-  const handleRetry = () => {
-    setError(null)
-    setLoading(true)
-  }
+  // useMemo: only update itemsForDisplay if filteredItems changes
+  // (prevents unnecessary re-renders of FeedCardList)
+  const itemsForDisplay = useMemo(() => filteredItems, [filteredItems])
 
   return (
     <div style={{ padding: 'var(--space-6)' }}>
+      {/* Title section */}
       <section style={{ marginBottom: 'var(--space-8)' }}>
         <h1 style={{ fontSize: 'var(--font-size-3xl)', marginBottom: 'var(--space-4)' }}>
           Discovery Feed
@@ -75,6 +48,7 @@ export function FeedContainer() {
         </p>
       </section>
 
+      {/* Controls section — filters, sort, and search */}
       <section
         style={{
           display: 'flex',
@@ -84,24 +58,46 @@ export function FeedContainer() {
           alignItems: 'flex-start',
         }}
       >
+        <FeedSearchBox query={searchQuery} onQueryChange={setSearchQuery} onClear={clearSearch} />
         <FeedFilters
-          selectedCategory={category}
-          selectedTag={tag}
-          onCategoryChange={handleCategoryChange}
-          onTagChange={handleTagChange}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setCategory}
+          onTagsChange={setTags}
+          selectedTags={selectedTags}
         />
-        <FeedSortControl selectedSort={sort} onSortChange={handleSortChange} />
+        <FeedSortControl selectedSort={sortBy} onSortChange={setSortBy} />
       </section>
 
+      {/* Clear filters button (only show if filters are active) */}
+      {(selectedCategory || selectedTags.length > 0 || searchQuery) && (
+        <section style={{ marginBottom: 'var(--space-4)' }}>
+          <button
+            onClick={clearFilters}
+            style={{
+              padding: 'var(--space-2) var(--space-4)',
+              backgroundColor: 'var(--color-background-subtle)',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-md)',
+              cursor: 'pointer',
+              fontSize: 'var(--font-size-sm)',
+            }}
+          >
+            Clear all filters
+          </button>
+        </section>
+      )}
+
+      {/* Results count */}
       <section style={{ marginBottom: 'var(--space-4)', color: 'var(--color-text-secondary)' }}>
-        Showing {items.length} of {total} items
+        Showing {itemsForDisplay.length} of {total} items
       </section>
 
+      {/* Main content — show loading, error, or feed based on state */}
       {loading ? (
         <FeedLoadingState />
       ) : error ? (
-        <FeedErrorState error={error} onRetry={handleRetry} />
-      ) : items.length === 0 ? (
+        <FeedErrorState error={error} onRetry={retry} />
+      ) : itemsForDisplay.length === 0 ? (
         <div
           style={{
             textAlign: 'center',
@@ -112,7 +108,7 @@ export function FeedContainer() {
           <p>No items found. Try adjusting your filters.</p>
         </div>
       ) : (
-        <FeedCardList items={items} />
+        <FeedCardList items={itemsForDisplay} />
       )}
     </div>
   )

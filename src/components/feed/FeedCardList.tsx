@@ -1,5 +1,6 @@
 'use client'
 
+import { memo } from 'react'
 import { FeedCard } from './FeedCard'
 import type { FeedItem } from '@/lib/api-types'
 
@@ -7,7 +8,7 @@ interface FeedCardListProps {
   items: FeedItem[]
 }
 
-export function FeedCardList({ items }: FeedCardListProps) {
+function FeedCardListComponent({ items }: FeedCardListProps) {
   return (
     <div
       style={{
@@ -22,3 +23,5 @@ export function FeedCardList({ items }: FeedCardListProps) {
     </div>
   )
 }
+
+export const FeedCardList = memo(FeedCardListComponent)
