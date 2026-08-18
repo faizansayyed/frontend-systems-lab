@@ -1,5 +1,5 @@
 import { FeedItem } from '@/lib/api-types'
-import { createContext, useContext, useReducer } from 'react'
+import { createContext, useContext, useReducer, useMemo } from 'react'
 
 /**
  * FeedContext — Share feed state across components
@@ -117,11 +117,10 @@ export const initialFeedState: FeedState = {
 export function FeedProvider({ children }: FeedProviderProps) {
   const [state, dispatch] = useReducer(feedReducer, initialFeedState)
 
-  return (
-    <FeedContext.Provider value={{ state, dispatch }}>
-      {children}
-    </FeedContext.Provider>
-  )
+  // Memoize context value so consumers only re-render when `state` changes
+  const value = useMemo(() => ({ state, dispatch }), [state])
+
+  return <FeedContext.Provider value={value}>{children}</FeedContext.Provider>
 }
 
 export function useFeedContext(): FeedContextValue {

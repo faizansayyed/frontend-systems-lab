@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useState, useMemo } from 'react'
 import { FeedItem, FeedListResponse } from '../api-types'
 import { useFetch } from './useFetch'
 import { useSearch } from './useSearch'
@@ -30,18 +30,14 @@ export function useFeed(): UseFeedReturn {
   const [retryCount, setRetryCount] = useState(0)
 
   // 1. Fetch items from API
+  // Memoize fetch options so `useFetch` doesn't refetch on every render
+  const fetchOptions = useMemo(() => ({ page: 1, pageSize: 10 }), [])
+
   const {
     data: feedData,
     loading,
     error,
-  } = useFetch<FeedListResponse>(
-    '/api/feed',
-    {
-      page: 1,
-      pageSize: 10,
-    },
-    false
-  )
+  } = useFetch<FeedListResponse>('/api/feed', fetchOptions, false)
 
   // 2. Set up search with debouncing
   const {
@@ -63,18 +59,24 @@ export function useFeed(): UseFeedReturn {
   } = useFeedFilters()
 
   // 4. Apply filters to the raw items
-  // useMemo: only recalculate if items or filters change
-  const filteredItems = feedData ? applyFilters(feedData.items) : []
+  // Memoize filtered results to avoid returning new array identities
+  const filteredItems = useMemo(() => {
+    return feedData ? applyFilters(feedData.items) : []
+  }, [feedData, applyFilters])
 
   // 5. Apply search to filtered items
-  const searchFiltered = filteredItems.filter(item => {
-    if (!searchQuery) return true
+  const searchFiltered = useMemo(() => {
+    if (!filteredItems || filteredItems.length === 0) return []
+    if (!searchQuery) return filteredItems
+
     const searchLower = searchQuery.toLowerCase()
-    return (
-      item.title.toLowerCase().includes(searchLower) ||
-      item.description.toLowerCase().includes(searchLower)
-    )
-  })
+    return filteredItems.filter(item => {
+      return (
+        item.title.toLowerCase().includes(searchLower) ||
+        item.description.toLowerCase().includes(searchLower)
+      )
+    })
+  }, [filteredItems, searchQuery])
 
   const retry = useCallback(() => {
     setRetryCount(prev => prev + 1)
